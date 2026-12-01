@@ -1,0 +1,1583 @@
+{
+  "meta": {
+    "game": "NEON VAULT ARCADE",
+    "version": 1,
+    "field": {
+      "width": 1280,
+      "height": 720
+    },
+    "notes": "Survival wave table (waves 1-45), chase level defs (1-5) and boss-rush order. hpMul/speedMul multiply base enemy stats. eliteChance is the per-spawn elite probability for that wave (spawnEnemy also rolls its own 10% base when no wave value is given). coinBonus is the wave-clear coin payout, scoreBonus the wave-clear score payout. Mix counts are exact spawn counts per wave."
+  },
+  "survival": {
+    "spawnIntervalStart": 1.15,
+    "spawnIntervalMin": 0.28,
+    "spawnIntervalScalePerWave": 0.94,
+    "maxConcurrent": 26,
+    "waves": [
+      {
+        "wave": 1,
+        "count": 6,
+        "mix": {
+          "drifter": 6
+        },
+        "hpMul": 1.0,
+        "speedMul": 1.0,
+        "eliteChance": 0.0,
+        "coinBonus": 10,
+        "scoreBonus": 100
+      },
+      {
+        "wave": 2,
+        "count": 9,
+        "mix": {
+          "drifter": 7,
+          "weaver": 2
+        },
+        "hpMul": 1.0,
+        "speedMul": 1.02,
+        "eliteChance": 0.0,
+        "coinBonus": 12,
+        "scoreBonus": 150
+      },
+      {
+        "wave": 3,
+        "count": 12,
+        "mix": {
+          "drifter": 8,
+          "weaver": 4
+        },
+        "hpMul": 1.05,
+        "speedMul": 1.04,
+        "eliteChance": 0.02,
+        "coinBonus": 14,
+        "scoreBonus": 200
+      },
+      {
+        "wave": 4,
+        "count": 14,
+        "mix": {
+          "drifter": 8,
+          "weaver": 4,
+          "dasher": 2
+        },
+        "hpMul": 1.05,
+        "speedMul": 1.06,
+        "eliteChance": 0.03,
+        "coinBonus": 16,
+        "scoreBonus": 250
+      },
+      {
+        "wave": 5,
+        "count": 17,
+        "mix": {
+          "drifter": 9,
+          "weaver": 5,
+          "dasher": 3
+        },
+        "hpMul": 1.1,
+        "speedMul": 1.08,
+        "eliteChance": 0.04,
+        "coinBonus": 20,
+        "scoreBonus": 350
+      },
+      {
+        "wave": 6,
+        "count": 19,
+        "mix": {
+          "drifter": 9,
+          "weaver": 5,
+          "dasher": 3,
+          "shooter": 2
+        },
+        "hpMul": 1.1,
+        "speedMul": 1.1,
+        "eliteChance": 0.05,
+        "coinBonus": 22,
+        "scoreBonus": 400
+      },
+      {
+        "wave": 7,
+        "count": 22,
+        "mix": {
+          "drifter": 10,
+          "weaver": 6,
+          "dasher": 4,
+          "shooter": 2
+        },
+        "hpMul": 1.15,
+        "speedMul": 1.12,
+        "eliteChance": 0.05,
+        "coinBonus": 24,
+        "scoreBonus": 450
+      },
+      {
+        "wave": 8,
+        "count": 24,
+        "mix": {
+          "drifter": 10,
+          "weaver": 6,
+          "dasher": 4,
+          "shooter": 3,
+          "splitter": 1
+        },
+        "hpMul": 1.15,
+        "speedMul": 1.14,
+        "eliteChance": 0.06,
+        "coinBonus": 26,
+        "scoreBonus": 500
+      },
+      {
+        "wave": 9,
+        "count": 27,
+        "mix": {
+          "drifter": 11,
+          "weaver": 7,
+          "dasher": 5,
+          "shooter": 3,
+          "splitter": 1
+        },
+        "hpMul": 1.2,
+        "speedMul": 1.16,
+        "eliteChance": 0.06,
+        "coinBonus": 28,
+        "scoreBonus": 550
+      },
+      {
+        "wave": 10,
+        "count": 30,
+        "mix": {
+          "drifter": 12,
+          "weaver": 7,
+          "dasher": 5,
+          "shooter": 4,
+          "splitter": 2
+        },
+        "hpMul": 1.25,
+        "speedMul": 1.18,
+        "eliteChance": 0.08,
+        "coinBonus": 35,
+        "scoreBonus": 750,
+        "miniBoss": "tanker",
+        "miniBossCount": 1
+      },
+      {
+        "wave": 11,
+        "count": 32,
+        "mix": {
+          "drifter": 12,
+          "weaver": 8,
+          "dasher": 5,
+          "shooter": 4,
+          "splitter": 2,
+          "seeker": 1
+        },
+        "hpMul": 1.25,
+        "speedMul": 1.2,
+        "eliteChance": 0.08,
+        "coinBonus": 32,
+        "scoreBonus": 650
+      },
+      {
+        "wave": 12,
+        "count": 35,
+        "mix": {
+          "drifter": 13,
+          "weaver": 8,
+          "dasher": 6,
+          "shooter": 4,
+          "splitter": 2,
+          "seeker": 2
+        },
+        "hpMul": 1.3,
+        "speedMul": 1.22,
+        "eliteChance": 0.09,
+        "coinBonus": 34,
+        "scoreBonus": 700
+      },
+      {
+        "wave": 13,
+        "count": 37,
+        "mix": {
+          "drifter": 13,
+          "weaver": 9,
+          "dasher": 6,
+          "shooter": 5,
+          "splitter": 2,
+          "seeker": 2
+        },
+        "hpMul": 1.3,
+        "speedMul": 1.24,
+        "eliteChance": 0.09,
+        "coinBonus": 36,
+        "scoreBonus": 750
+      },
+      {
+        "wave": 14,
+        "count": 40,
+        "mix": {
+          "drifter": 14,
+          "weaver": 9,
+          "dasher": 7,
+          "shooter": 5,
+          "splitter": 3,
+          "seeker": 2
+        },
+        "hpMul": 1.35,
+        "speedMul": 1.26,
+        "eliteChance": 0.1,
+        "coinBonus": 38,
+        "scoreBonus": 800
+      },
+      {
+        "wave": 15,
+        "count": 43,
+        "mix": {
+          "drifter": 14,
+          "weaver": 10,
+          "dasher": 7,
+          "shooter": 6,
+          "splitter": 3,
+          "seeker": 3
+        },
+        "hpMul": 1.4,
+        "speedMul": 1.28,
+        "eliteChance": 0.1,
+        "coinBonus": 45,
+        "scoreBonus": 1000,
+        "miniBoss": "tanker",
+        "miniBossCount": 2
+      },
+      {
+        "wave": 16,
+        "count": 46,
+        "mix": {
+          "drifter": 15,
+          "weaver": 10,
+          "dasher": 8,
+          "shooter": 6,
+          "splitter": 3,
+          "seeker": 3,
+          "tanker": 1
+        },
+        "hpMul": 1.4,
+        "speedMul": 1.3,
+        "eliteChance": 0.11,
+        "coinBonus": 42,
+        "scoreBonus": 900
+      },
+      {
+        "wave": 17,
+        "count": 48,
+        "mix": {
+          "drifter": 15,
+          "weaver": 11,
+          "dasher": 8,
+          "shooter": 7,
+          "splitter": 3,
+          "seeker": 3,
+          "tanker": 1
+        },
+        "hpMul": 1.45,
+        "speedMul": 1.32,
+        "eliteChance": 0.11,
+        "coinBonus": 44,
+        "scoreBonus": 950
+      },
+      {
+        "wave": 18,
+        "count": 51,
+        "mix": {
+          "drifter": 16,
+          "weaver": 11,
+          "dasher": 9,
+          "shooter": 7,
+          "splitter": 3,
+          "seeker": 4,
+          "tanker": 1
+        },
+        "hpMul": 1.45,
+        "speedMul": 1.34,
+        "eliteChance": 0.12,
+        "coinBonus": 46,
+        "scoreBonus": 1000
+      },
+      {
+        "wave": 19,
+        "count": 54,
+        "mix": {
+          "drifter": 16,
+          "weaver": 12,
+          "dasher": 9,
+          "shooter": 8,
+          "splitter": 4,
+          "seeker": 4,
+          "tanker": 1
+        },
+        "hpMul": 1.5,
+        "speedMul": 1.36,
+        "eliteChance": 0.12,
+        "coinBonus": 48,
+        "scoreBonus": 1050
+      },
+      {
+        "wave": 20,
+        "count": 58,
+        "mix": {
+          "drifter": 17,
+          "weaver": 12,
+          "dasher": 10,
+          "shooter": 8,
+          "splitter": 4,
+          "seeker": 5,
+          "tanker": 2
+        },
+        "hpMul": 1.55,
+        "speedMul": 1.38,
+        "eliteChance": 0.13,
+        "coinBonus": 60,
+        "scoreBonus": 1500,
+        "miniBoss": "tanker",
+        "miniBossCount": 2
+      },
+      {
+        "wave": 21,
+        "count": 60,
+        "mix": {
+          "drifter": 17,
+          "weaver": 13,
+          "dasher": 10,
+          "shooter": 9,
+          "splitter": 4,
+          "seeker": 5,
+          "tanker": 2
+        },
+        "hpMul": 1.55,
+        "speedMul": 1.4,
+        "eliteChance": 0.13,
+        "coinBonus": 52,
+        "scoreBonus": 1150
+      },
+      {
+        "wave": 22,
+        "count": 63,
+        "mix": {
+          "drifter": 18,
+          "weaver": 13,
+          "dasher": 11,
+          "shooter": 9,
+          "splitter": 4,
+          "seeker": 6,
+          "tanker": 2
+        },
+        "hpMul": 1.6,
+        "speedMul": 1.42,
+        "eliteChance": 0.14,
+        "coinBonus": 54,
+        "scoreBonus": 1200
+      },
+      {
+        "wave": 23,
+        "count": 66,
+        "mix": {
+          "drifter": 18,
+          "weaver": 14,
+          "dasher": 11,
+          "shooter": 10,
+          "splitter": 5,
+          "seeker": 6,
+          "tanker": 2
+        },
+        "hpMul": 1.6,
+        "speedMul": 1.44,
+        "eliteChance": 0.14,
+        "coinBonus": 56,
+        "scoreBonus": 1250
+      },
+      {
+        "wave": 24,
+        "count": 69,
+        "mix": {
+          "drifter": 19,
+          "weaver": 14,
+          "dasher": 12,
+          "shooter": 10,
+          "splitter": 5,
+          "seeker": 7,
+          "tanker": 2
+        },
+        "hpMul": 1.65,
+        "speedMul": 1.46,
+        "eliteChance": 0.15,
+        "coinBonus": 58,
+        "scoreBonus": 1300
+      },
+      {
+        "wave": 25,
+        "count": 72,
+        "mix": {
+          "drifter": 19,
+          "weaver": 15,
+          "dasher": 12,
+          "shooter": 11,
+          "splitter": 5,
+          "seeker": 7,
+          "tanker": 3
+        },
+        "hpMul": 1.7,
+        "speedMul": 1.48,
+        "eliteChance": 0.15,
+        "coinBonus": 75,
+        "scoreBonus": 2000,
+        "miniBoss": "tanker",
+        "miniBossCount": 3
+      },
+      {
+        "wave": 26,
+        "count": 75,
+        "mix": {
+          "drifter": 20,
+          "weaver": 15,
+          "dasher": 13,
+          "shooter": 11,
+          "splitter": 5,
+          "seeker": 8,
+          "tanker": 3
+        },
+        "hpMul": 1.7,
+        "speedMul": 1.5,
+        "eliteChance": 0.16,
+        "coinBonus": 62,
+        "scoreBonus": 1400
+      },
+      {
+        "wave": 27,
+        "count": 78,
+        "mix": {
+          "drifter": 20,
+          "weaver": 16,
+          "dasher": 13,
+          "shooter": 12,
+          "splitter": 6,
+          "seeker": 8,
+          "tanker": 3
+        },
+        "hpMul": 1.75,
+        "speedMul": 1.52,
+        "eliteChance": 0.16,
+        "coinBonus": 64,
+        "scoreBonus": 1450
+      },
+      {
+        "wave": 28,
+        "count": 81,
+        "mix": {
+          "drifter": 21,
+          "weaver": 16,
+          "dasher": 14,
+          "shooter": 12,
+          "splitter": 6,
+          "seeker": 9,
+          "tanker": 3
+        },
+        "hpMul": 1.75,
+        "speedMul": 1.54,
+        "eliteChance": 0.17,
+        "coinBonus": 66,
+        "scoreBonus": 1500
+      },
+      {
+        "wave": 29,
+        "count": 84,
+        "mix": {
+          "drifter": 21,
+          "weaver": 17,
+          "dasher": 14,
+          "shooter": 13,
+          "splitter": 6,
+          "seeker": 9,
+          "tanker": 4
+        },
+        "hpMul": 1.8,
+        "speedMul": 1.56,
+        "eliteChance": 0.17,
+        "coinBonus": 68,
+        "scoreBonus": 1550
+      },
+      {
+        "wave": 30,
+        "count": 90,
+        "mix": {
+          "drifter": 22,
+          "weaver": 18,
+          "dasher": 15,
+          "shooter": 14,
+          "splitter": 7,
+          "seeker": 10,
+          "tanker": 4
+        },
+        "hpMul": 1.9,
+        "speedMul": 1.6,
+        "eliteChance": 0.2,
+        "coinBonus": 100,
+        "scoreBonus": 3000,
+        "miniBoss": "tanker",
+        "miniBossCount": 4
+      },
+      {
+        "wave": 31,
+        "count": 93,
+        "mix": {
+          "drifter": 22,
+          "weaver": 18,
+          "dasher": 15,
+          "shooter": 15,
+          "splitter": 7,
+          "seeker": 11,
+          "tanker": 4,
+          "kamikaze": 1
+        },
+        "hpMul": 1.95,
+        "speedMul": 1.62,
+        "eliteChance": 0.21,
+        "coinBonus": 102,
+        "scoreBonus": 3100
+      },
+      {
+        "wave": 32,
+        "count": 96,
+        "mix": {
+          "drifter": 23,
+          "weaver": 18,
+          "dasher": 16,
+          "shooter": 15,
+          "splitter": 7,
+          "seeker": 11,
+          "tanker": 4,
+          "kamikaze": 2
+        },
+        "hpMul": 2.0,
+        "speedMul": 1.64,
+        "eliteChance": 0.22,
+        "coinBonus": 104,
+        "scoreBonus": 3200
+      },
+      {
+        "wave": 33,
+        "count": 99,
+        "mix": {
+          "drifter": 23,
+          "weaver": 19,
+          "dasher": 16,
+          "shooter": 16,
+          "splitter": 7,
+          "seeker": 12,
+          "tanker": 4,
+          "kamikaze": 2
+        },
+        "hpMul": 2.05,
+        "speedMul": 1.66,
+        "eliteChance": 0.23,
+        "coinBonus": 106,
+        "scoreBonus": 3300
+      },
+      {
+        "wave": 34,
+        "count": 102,
+        "mix": {
+          "drifter": 24,
+          "weaver": 19,
+          "dasher": 17,
+          "shooter": 16,
+          "splitter": 8,
+          "seeker": 12,
+          "tanker": 4,
+          "kamikaze": 2
+        },
+        "hpMul": 2.1,
+        "speedMul": 1.68,
+        "eliteChance": 0.24,
+        "coinBonus": 108,
+        "scoreBonus": 3400
+      },
+      {
+        "wave": 35,
+        "count": 105,
+        "mix": {
+          "drifter": 24,
+          "weaver": 20,
+          "dasher": 17,
+          "shooter": 17,
+          "splitter": 8,
+          "seeker": 12,
+          "tanker": 5,
+          "kamikaze": 2
+        },
+        "hpMul": 2.15,
+        "speedMul": 1.7,
+        "eliteChance": 0.25,
+        "coinBonus": 110,
+        "scoreBonus": 3500,
+        "miniBoss": "tanker",
+        "miniBossCount": 2
+      },
+      {
+        "wave": 36,
+        "count": 108,
+        "mix": {
+          "drifter": 25,
+          "weaver": 20,
+          "dasher": 18,
+          "shooter": 17,
+          "splitter": 8,
+          "seeker": 13,
+          "tanker": 5,
+          "kamikaze": 2
+        },
+        "hpMul": 2.2,
+        "speedMul": 1.72,
+        "eliteChance": 0.26,
+        "coinBonus": 112,
+        "scoreBonus": 3600
+      },
+      {
+        "wave": 37,
+        "count": 111,
+        "mix": {
+          "drifter": 25,
+          "weaver": 20,
+          "dasher": 18,
+          "shooter": 18,
+          "splitter": 8,
+          "seeker": 13,
+          "tanker": 5,
+          "kamikaze": 4
+        },
+        "hpMul": 2.25,
+        "speedMul": 1.74,
+        "eliteChance": 0.27,
+        "coinBonus": 114,
+        "scoreBonus": 3700
+      },
+      {
+        "wave": 38,
+        "count": 114,
+        "mix": {
+          "drifter": 26,
+          "weaver": 21,
+          "dasher": 18,
+          "shooter": 18,
+          "splitter": 9,
+          "seeker": 13,
+          "tanker": 5,
+          "kamikaze": 4
+        },
+        "hpMul": 2.3,
+        "speedMul": 1.76,
+        "eliteChance": 0.28,
+        "coinBonus": 116,
+        "scoreBonus": 3800
+      },
+      {
+        "wave": 39,
+        "count": 117,
+        "mix": {
+          "drifter": 26,
+          "weaver": 21,
+          "dasher": 19,
+          "shooter": 19,
+          "splitter": 9,
+          "seeker": 14,
+          "tanker": 5,
+          "kamikaze": 4
+        },
+        "hpMul": 2.35,
+        "speedMul": 1.78,
+        "eliteChance": 0.29,
+        "coinBonus": 118,
+        "scoreBonus": 3900
+      },
+      {
+        "wave": 40,
+        "count": 120,
+        "mix": {
+          "drifter": 27,
+          "weaver": 21,
+          "dasher": 19,
+          "shooter": 19,
+          "splitter": 9,
+          "seeker": 14,
+          "tanker": 6,
+          "kamikaze": 5
+        },
+        "hpMul": 2.4,
+        "speedMul": 1.8,
+        "eliteChance": 0.3,
+        "coinBonus": 120,
+        "scoreBonus": 4000,
+        "miniBoss": "tanker",
+        "miniBossCount": 3
+      },
+      {
+        "wave": 41,
+        "count": 123,
+        "mix": {
+          "drifter": 27,
+          "weaver": 22,
+          "dasher": 20,
+          "shooter": 19,
+          "splitter": 10,
+          "seeker": 14,
+          "tanker": 6,
+          "kamikaze": 5
+        },
+        "hpMul": 2.45,
+        "speedMul": 1.82,
+        "eliteChance": 0.31,
+        "coinBonus": 122,
+        "scoreBonus": 4100
+      },
+      {
+        "wave": 42,
+        "count": 126,
+        "mix": {
+          "drifter": 28,
+          "weaver": 22,
+          "dasher": 20,
+          "shooter": 20,
+          "splitter": 10,
+          "seeker": 15,
+          "tanker": 6,
+          "kamikaze": 5
+        },
+        "hpMul": 2.5,
+        "speedMul": 1.84,
+        "eliteChance": 0.32,
+        "coinBonus": 124,
+        "scoreBonus": 4200
+      },
+      {
+        "wave": 43,
+        "count": 129,
+        "mix": {
+          "drifter": 28,
+          "weaver": 22,
+          "dasher": 21,
+          "shooter": 20,
+          "splitter": 10,
+          "seeker": 15,
+          "tanker": 6,
+          "kamikaze": 7
+        },
+        "hpMul": 2.55,
+        "speedMul": 1.86,
+        "eliteChance": 0.33,
+        "coinBonus": 126,
+        "scoreBonus": 4300
+      },
+      {
+        "wave": 44,
+        "count": 132,
+        "mix": {
+          "drifter": 29,
+          "weaver": 23,
+          "dasher": 21,
+          "shooter": 20,
+          "splitter": 10,
+          "seeker": 15,
+          "tanker": 7,
+          "kamikaze": 7
+        },
+        "hpMul": 2.6,
+        "speedMul": 1.88,
+        "eliteChance": 0.34,
+        "coinBonus": 128,
+        "scoreBonus": 4400
+      },
+      {
+        "wave": 45,
+        "count": 140,
+        "mix": {
+          "drifter": 30,
+          "weaver": 24,
+          "dasher": 22,
+          "shooter": 21,
+          "splitter": 11,
+          "seeker": 16,
+          "tanker": 8,
+          "kamikaze": 8
+        },
+        "hpMul": 2.7,
+        "speedMul": 1.9,
+        "eliteChance": 0.35,
+        "coinBonus": 150,
+        "scoreBonus": 6000,
+        "miniBoss": "tanker",
+        "miniBossCount": 6,
+        "finale": true
+      }
+    ],
+    "endless": {
+      "countStep": 3,
+      "hpStep": 0.05,
+      "speedStep": 0.01,
+      "speedCap": 2.2,
+      "eliteStep": 0.01,
+      "eliteCap": 0.35,
+      "afterWave45": "Waves keep generating: wave N reuses wave 45 mix scaled by count +3 per wave, hpMul +0.05 per wave, speedMul +0.01 per wave (capped 2.20), eliteChance +0.01 per wave (capped 0.35), coinBonus +2 per wave, scoreBonus +100 per wave."
+    }
+  },
+  "chase": {
+    "duration": 90,
+    "notes": "TIME-ATTACK CHASE: 90 seconds on the clock. Orbs are worth big score and respawn. The sweeper wall starts off-screen left (sweeperX negative) and advances right; touching it destroys the player instantly (ignores shield, respects brief post-hit invulnerability only if the player was just hit — in practice it is a run-ender). Higher levels (1-8): faster sweeper, more orbs, tighter spawn. Surviving the full 90s banks a time bonus of 10 points per second remaining — which is zero at expiry, so the real prize is the orbs.",
+    "levels": [
+      {
+        "level": 1,
+        "orbCount": 6,
+        "orbValue": 250,
+        "sweeperSpeed": 14,
+        "sweeperStartX": -80,
+        "orbRespawnDelay": 1.6,
+        "enemyTrickle": 0,
+        "timeBonusPerSecond": 10
+      },
+      {
+        "level": 2,
+        "orbCount": 7,
+        "orbValue": 275,
+        "sweeperSpeed": 19,
+        "sweeperStartX": -80,
+        "orbRespawnDelay": 1.5,
+        "enemyTrickle": 1,
+        "timeBonusPerSecond": 12
+      },
+      {
+        "level": 3,
+        "orbCount": 8,
+        "orbValue": 300,
+        "sweeperSpeed": 25,
+        "sweeperStartX": -70,
+        "orbRespawnDelay": 1.4,
+        "enemyTrickle": 2,
+        "timeBonusPerSecond": 15
+      },
+      {
+        "level": 4,
+        "orbCount": 9,
+        "orbValue": 325,
+        "sweeperSpeed": 32,
+        "sweeperStartX": -60,
+        "orbRespawnDelay": 1.3,
+        "enemyTrickle": 3,
+        "timeBonusPerSecond": 18
+      },
+      {
+        "level": 5,
+        "orbCount": 10,
+        "orbValue": 350,
+        "sweeperSpeed": 40,
+        "sweeperStartX": -50,
+        "orbRespawnDelay": 1.2,
+        "enemyTrickle": 4,
+        "timeBonusPerSecond": 25
+      },
+      {
+        "level": 6,
+        "orbCount": 11,
+        "orbValue": 375,
+        "sweeperSpeed": 46,
+        "sweeperStartX": -45,
+        "orbRespawnDelay": 1.1,
+        "enemyTrickle": 5,
+        "timeBonusPerSecond": 28
+      },
+      {
+        "level": 7,
+        "orbCount": 12,
+        "orbValue": 400,
+        "sweeperSpeed": 52,
+        "sweeperStartX": -40,
+        "orbRespawnDelay": 1.0,
+        "enemyTrickle": 6,
+        "timeBonusPerSecond": 30
+      },
+      {
+        "level": 8,
+        "orbCount": 13,
+        "orbValue": 425,
+        "sweeperSpeed": 58,
+        "sweeperStartX": -35,
+        "orbRespawnDelay": 0.9,
+        "enemyTrickle": 7,
+        "timeBonusPerSecond": 35
+      }
+    ],
+    "orb": {
+      "radius": 14,
+      "bobAmplitude": 6,
+      "bobSpeed": 2.2,
+      "colors": [
+        "#ffd23e",
+        "#ff9d2e",
+        "#7dff9e"
+      ]
+    },
+    "sweeper": {
+      "width": 26,
+      "color": "#ff2e63",
+      "killMessage": "SWALLOWED BY THE SWEEPER"
+    }
+  },
+  "bossRush": {
+    "notes": "BOSS RUSH: three bosses in fixed order. Between bosses: intermission heal, coin bonus and the shop opens (state.shopOpen=true). Killing the final boss ends the run in victory with a 5000-point triumph bonus.",
+    "order": [
+      0,
+      1,
+      2
+    ],
+    "bosses": [
+      {
+        "index": 0,
+        "id": "magna-coil",
+        "name": "MAGNA-COIL",
+        "maxHp": 220,
+        "intro": "MAGNA-COIL RISES — MIND THE RINGS"
+      },
+      {
+        "index": 1,
+        "id": "hexa-queen",
+        "name": "HEXA-QUEEN",
+        "maxHp": 340,
+        "intro": "HEXA-QUEEN DESCENDS — SIX WAYS TO DIE"
+      },
+      {
+        "index": 2,
+        "id": "void-keeper",
+        "name": "VOID-KEEPER",
+        "maxHp": 520,
+        "intro": "VOID-KEEPER AWAKENS — THE VAULT ITSELF FIGHTS BACK"
+      }
+    ],
+    "intermission": [
+      {
+        "afterBoss": 0,
+        "heal": 1,
+        "coinBonus": 60,
+        "scoreBonus": 1000,
+        "shopOpens": true,
+        "text": "COIL SHATTERED — BREATHE. SPEND. THEN FACE THE QUEEN."
+      },
+      {
+        "afterBoss": 1,
+        "heal": 2,
+        "coinBonus": 90,
+        "scoreBonus": 1500,
+        "shopOpens": true,
+        "text": "QUEEN DETHRONED — THE VAULT DOORS ARE OPEN. ONE MORE."
+      }
+    ],
+    "victory": {
+      "scoreBonus": 5000,
+      "coinBonus": 150,
+      "text": "VOID-KEEPER DOWN — VAULT CLEARED!"
+    },
+    "bossCoinDrop": 24,
+    "bossScoreValue": 2500
+  },
+  "economy": {
+    "coinValue": 10,
+    "coinScoreValue": 10,
+    "orbScoreBase": 250,
+    "killCoinDropChance": 0.35,
+    "killCoinDropCount": [
+      1,
+      2
+    ],
+    "eliteRelicChance": 0.25,
+    "bossRelicChance": 1.0,
+    "comboWindowSeconds": 3.0,
+    "comboScorePerStack": 0.1
+  },
+  "mutators": {
+    "notes": "Wave mutators: special rules that apply to a single wave (survival only). Applied by modes.js startNextWave. A wave has at most one mutator.",
+    "list": [
+      {
+        "wave": 6,
+        "id": "swift",
+        "name": "Swift Current",
+        "desc": "All enemies 15% faster this wave.",
+        "speedMul": 1.15,
+        "hpMul": 1.0,
+        "scoreMul": 1.1
+      },
+      {
+        "wave": 9,
+        "id": "gold-rush",
+        "name": "Gold Rush",
+        "desc": "Coin drops doubled this wave.",
+        "coinDropMul": 2.0,
+        "scoreMul": 1.0
+      },
+      {
+        "wave": 12,
+        "id": "swarm",
+        "name": "Swarm Tide",
+        "desc": "Six extra drifters join the wave.",
+        "extraDrifters": 6,
+        "scoreMul": 1.1
+      },
+      {
+        "wave": 15,
+        "id": "armored",
+        "name": "Armored Column",
+        "desc": "All enemies +25% HP this wave.",
+        "hpMul": 1.25,
+        "speedMul": 1.0,
+        "scoreMul": 1.15
+      },
+      {
+        "wave": 18,
+        "id": "swift",
+        "name": "Swift Current",
+        "desc": "All enemies 15% faster this wave.",
+        "speedMul": 1.15,
+        "hpMul": 1.0,
+        "scoreMul": 1.1
+      },
+      {
+        "wave": 21,
+        "id": "gold-rush",
+        "name": "Gold Rush",
+        "desc": "Coin drops doubled this wave.",
+        "coinDropMul": 2.0,
+        "scoreMul": 1.0
+      },
+      {
+        "wave": 24,
+        "id": "swarm",
+        "name": "Swarm Tide",
+        "desc": "Eight extra weavers join the wave.",
+        "extraWeavers": 8,
+        "scoreMul": 1.15
+      },
+      {
+        "wave": 27,
+        "id": "armored",
+        "name": "Armored Column",
+        "desc": "All enemies +25% HP this wave.",
+        "hpMul": 1.25,
+        "speedMul": 1.0,
+        "scoreMul": 1.2
+      },
+      {
+        "wave": 33,
+        "id": "swift",
+        "name": "Swift Current",
+        "desc": "All enemies 15% faster this wave.",
+        "speedMul": 1.15,
+        "hpMul": 1.0,
+        "scoreMul": 1.1
+      },
+      {
+        "wave": 36,
+        "id": "gold-rush",
+        "name": "Gold Rush",
+        "desc": "Coin drops doubled this wave.",
+        "coinDropMul": 2.0,
+        "scoreMul": 1.0
+      },
+      {
+        "wave": 39,
+        "id": "swarm",
+        "name": "Swarm Tide",
+        "desc": "Ten extra weavers join the wave.",
+        "extraWeavers": 10,
+        "scoreMul": 1.15
+      },
+      {
+        "wave": 42,
+        "id": "armored",
+        "name": "Armored Column",
+        "desc": "All enemies +25% HP this wave.",
+        "hpMul": 1.25,
+        "speedMul": 1.0,
+        "scoreMul": 1.2
+      },
+      {
+        "wave": 45,
+        "id": "final-stand",
+        "name": "Final Stand",
+        "desc": "Everything at once: +20% HP, +10% speed, double coins.",
+        "hpMul": 1.2,
+        "speedMul": 1.1,
+        "coinDropMul": 2.0,
+        "scoreMul": 1.25
+      }
+    ]
+  },
+  "formations": {
+    "notes": "Formation shapes the director can stage (see enemies.js spawnFormation). Each entry gives the default type and count range per wave band.",
+    "line": {
+      "type": "drifter",
+      "count": [
+        4,
+        7
+      ],
+      "bands": [
+        "1-5",
+        "6-10",
+        "11-20"
+      ]
+    },
+    "vee": {
+      "type": "weaver",
+      "count": [
+        5,
+        7
+      ],
+      "bands": [
+        "6-10",
+        "11-20",
+        "21-30"
+      ]
+    },
+    "arc": {
+      "type": "drifter",
+      "count": [
+        5,
+        8
+      ],
+      "bands": [
+        "1-5",
+        "6-10",
+        "11-20",
+        "21-30"
+      ]
+    },
+    "ring": {
+      "type": "splitter",
+      "count": [
+        6,
+        8
+      ],
+      "bands": [
+        "11-20",
+        "21-30"
+      ]
+    },
+    "column": {
+      "type": "dasher",
+      "count": [
+        3,
+        5
+      ],
+      "bands": [
+        "6-10",
+        "11-20",
+        "21-30"
+      ]
+    },
+    "wall": {
+      "type": "drifter",
+      "count": [
+        9,
+        11
+      ],
+      "bands": [
+        "11-20",
+        "21-30"
+      ]
+    },
+    "pincer": {
+      "type": "seeker",
+      "count": [
+        4,
+        6
+      ],
+      "bands": [
+        "11-20",
+        "21-30",
+        "31+"
+      ]
+    },
+    "diamond": {
+      "type": "kamikaze",
+      "count": [
+        3,
+        5
+      ],
+      "bands": [
+        "31-45"
+      ]
+    },
+    "spiral": {
+      "type": "weaver",
+      "count": [
+        6,
+        9
+      ],
+      "bands": [
+        "21-30",
+        "31-45"
+      ]
+    },
+    "wave-line": {
+      "type": "drifter",
+      "count": [
+        7,
+        10
+      ],
+      "bands": [
+        "11-20",
+        "21-30",
+        "31-45"
+      ]
+    },
+    "cross": {
+      "type": "shooter",
+      "count": [
+        4,
+        6
+      ],
+      "bands": [
+        "21-30",
+        "31-45"
+      ]
+    }
+  },
+  "announcements": {
+    "notes": "Milestone banners by kills and combo (see world.js STREAK_MILESTONES / COMBO_MILESTONES).",
+    "killMilestones": [
+      10,
+      25,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300,
+      500
+    ],
+    "comboMilestones": [
+      5,
+      10,
+      15,
+      20,
+      30,
+      40,
+      50
+    ],
+    "grazeMilestone": 10,
+    "waveCallouts": {
+      "5": "THE VAULT WARMS UP",
+      "10": "DOUBLE DIGITS — ARMOR INBOUND",
+      "15": "HALFWAY TO THE DEEP END",
+      "20": "THE GRID IS HUNGRY NOW",
+      "25": "QUARTER CENTURY OF WAVES",
+      "30": "THIRTY WAVES DEEP",
+      "35": "THE VAULT FIGHTS BACK",
+      "40": "FORTY — THE GRID IS BURNING",
+      "45": "FINAL WAVE — EVERYTHING AT ONCE"
+    }
+  },
+  "scoring": {
+    "notes": "Every score source in the game and its base value (before combo and relic multipliers).",
+    "sources": [
+      {
+        "source": "drifter kill",
+        "base": 50
+      },
+      {
+        "source": "weaver kill",
+        "base": 80
+      },
+      {
+        "source": "dasher kill",
+        "base": 120
+      },
+      {
+        "source": "splitter kill",
+        "base": 110
+      },
+      {
+        "source": "shooter kill",
+        "base": 130
+      },
+      {
+        "source": "tanker kill",
+        "base": 300
+      },
+      {
+        "source": "seeker kill",
+        "base": 150
+      },
+      {
+        "source": "mini kill",
+        "base": 25
+      },
+      {
+        "source": "elite kill",
+        "base": "3x type score"
+      },
+      {
+        "source": "boss kill",
+        "base": 2500
+      },
+      {
+        "source": "coin pickup",
+        "base": 10
+      },
+      {
+        "source": "orb pickup",
+        "base": "250-350 by chase level"
+      },
+      {
+        "source": "graze",
+        "base": 5
+      },
+      {
+        "source": "wave clear bonus",
+        "base": "100-3000 by wave"
+      },
+      {
+        "source": "boss intermission bonus",
+        "base": "1000-1500"
+      },
+      {
+        "source": "boss rush victory bonus",
+        "base": 5000
+      },
+      {
+        "source": "void siphon kill",
+        "base": 25
+      }
+    ],
+    "combo": {
+      "windowSeconds": 3.0,
+      "perStack": 0.1,
+      "formula": "score * (1 + combo * 0.1)"
+    },
+    "ranks": [
+      {
+        "rank": "S",
+        "points": 95
+      },
+      {
+        "rank": "A",
+        "points": 80
+      },
+      {
+        "rank": "B",
+        "points": 65
+      },
+      {
+        "rank": "C",
+        "points": 45
+      },
+      {
+        "rank": "D",
+        "points": 0
+      }
+    ]
+  },
+  "director": {
+    "notes": "Adaptive pacing (see world.js directorInterval). The wave table is the authority; the director only nudges spawn interval.",
+    "hitPenalty": 0.06,
+    "cleanBonus": -0.04,
+    "factorMin": 0.82,
+    "factorMax": 1.18,
+    "decayPerSecond": 0.02
+  },
+  "achievements": {
+    "notes": "Run achievements (checked by the results screen from runSummary + state.firsts). Each has an id, name, description and the condition that unlocks it.",
+    "list": [
+      {
+        "id": "first-blood",
+        "name": "First Blood",
+        "desc": "Destroy your first enemy.",
+        "condition": "kills >= 1"
+      },
+      {
+        "id": "combo-10",
+        "name": "Combo x10",
+        "desc": "Reach a 10-kill combo.",
+        "condition": "bestCombo >= 10"
+      },
+      {
+        "id": "combo-30",
+        "name": "Untouchable",
+        "desc": "Reach a 30-kill combo.",
+        "condition": "bestCombo >= 30"
+      },
+      {
+        "id": "grazer",
+        "name": "Grazer",
+        "desc": "Graze 10 bullets in one run.",
+        "condition": "grazes >= 10"
+      },
+      {
+        "id": "elite-hunter",
+        "name": "Elite Hunter",
+        "desc": "Destroy your first elite enemy.",
+        "condition": "first eliteKill"
+      },
+      {
+        "id": "relic-hunter",
+        "name": "Relic Hunter",
+        "desc": "Collect your first relic.",
+        "condition": "first relic"
+      },
+      {
+        "id": "set-complete",
+        "name": "Set Complete",
+        "desc": "Complete any relic set.",
+        "condition": "any relic set complete"
+      },
+      {
+        "id": "wave-10",
+        "name": "Double Digits",
+        "desc": "Clear wave 10 in Survival.",
+        "condition": "wave >= 10 cleared"
+      },
+      {
+        "id": "wave-20",
+        "name": "Siege Breaker",
+        "desc": "Clear wave 20 in Survival.",
+        "condition": "wave >= 20 cleared"
+      },
+      {
+        "id": "wave-30",
+        "name": "Final Stand",
+        "desc": "Clear wave 30 in Survival.",
+        "condition": "wave >= 30 cleared"
+      },
+      {
+        "id": "coil-down",
+        "name": "Coil Breaker",
+        "desc": "Defeat MAGNA-COIL in Boss Rush.",
+        "condition": "boss 0 killed"
+      },
+      {
+        "id": "queen-down",
+        "name": "Queen Slayer",
+        "desc": "Defeat HEXA-QUEEN in Boss Rush.",
+        "condition": "boss 1 killed"
+      },
+      {
+        "id": "vault-cleared",
+        "name": "Vault Cleared",
+        "desc": "Defeat VOID-KEEPER and clear Boss Rush.",
+        "condition": "bossRushVictory"
+      },
+      {
+        "id": "chase-survivor",
+        "name": "Chase Survivor",
+        "desc": "Survive the full 90 seconds in Chase.",
+        "condition": "chaseComplete"
+      },
+      {
+        "id": "orb-20",
+        "name": "Orb Hoarder",
+        "desc": "Collect 20 orbs in one Chase run.",
+        "condition": "orbsCollected >= 20"
+      },
+      {
+        "id": "sharpshooter",
+        "name": "Sharpshooter",
+        "desc": "Finish a run with 60%+ accuracy.",
+        "condition": "accuracy >= 60"
+      },
+      {
+        "id": "rich",
+        "name": "Vault Rich",
+        "desc": "Hold 500 coins at once.",
+        "condition": "coins >= 500"
+      },
+      {
+        "id": "full-house",
+        "name": "Full House",
+        "desc": "Own 8 relics in one run.",
+        "condition": "relicsOwned >= 8"
+      },
+      {
+        "id": "rank-s",
+        "name": "S-Rank Pilot",
+        "desc": "Finish any run with an S rank.",
+        "condition": "rank == S"
+      },
+      {
+        "id": "century",
+        "name": "Century",
+        "desc": "Destroy 100 enemies in one run.",
+        "condition": "kills >= 100"
+      },
+      {
+        "id": "wave-40",
+        "name": "Forty Strong",
+        "desc": "Clear wave 40 in Survival.",
+        "condition": "wave >= 40 cleared"
+      },
+      {
+        "id": "wave-45",
+        "name": "Vaultbreaker",
+        "desc": "Clear wave 45 — the final wave — in Survival.",
+        "condition": "wave >= 45 cleared"
+      },
+      {
+        "id": "fuse-cutter",
+        "name": "Fuse Cutter",
+        "desc": "Destroy 25 kamikazes in one run.",
+        "condition": "kamikazeKills >= 25"
+      },
+      {
+        "id": "curator",
+        "name": "Vault Curator",
+        "desc": "Own 12 relics in one run.",
+        "condition": "relicsOwned >= 12"
+      }
+    ]
+  },
+  "balance": {
+    "notes": "Global tuning mirror: the base numbers world.js, enemies.js and bosses.js run on. Single source for balance passes.",
+    "player": {
+      "speed": 380,
+      "fireRate": 6,
+      "damage": 1,
+      "maxHp": 3,
+      "lives": 3,
+      "radius": 16,
+      "magnet": 90,
+      "multishot": 1,
+      "bulletSpeed": 760,
+      "dashCooldown": 2.5,
+      "dashDuration": 0.18,
+      "dashSpeed": 980,
+      "invulnAfterHit": 1.5
+    },
+    "combo": {
+      "windowSeconds": 3.0,
+      "perStack": 0.1
+    },
+    "graze": {
+      "radius": 30,
+      "score": 5
+    },
+    "coins": {
+      "killDropChance": 0.35,
+      "coinScore": 10,
+      "waveBonusBase": 10
+    },
+    "bosses": {
+      "contactDamage": 1,
+      "enrageThreshold": 0.25,
+      "phaseThresholds": [
+        0.66,
+        0.33
+      ]
+    },
+    "chase": {
+      "duration": 90,
+      "orbRadius": 14,
+      "sweeperWidth": 26
+    }
+  }
+}
