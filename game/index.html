@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Neon Vault Arcade</title>
+<meta name="description" content="Neon Vault Arcade — a neon arcade cabinet with three modes: Wave Survival, Time-Attack Chase and Boss Rush. One ship, one vault, endless neon.">
+<style>
+  /* Neon Vault Arcade — page shell.
+     The game itself lives on a single <canvas>; this CSS only frames it,
+     keeps the page dark so the neon reads, and keeps the canvas centred at
+     its native 1280x720 aspect ratio on any desktop window. No web fonts,
+     no external assets: everything the player sees is drawn in canvas code
+     or styled here with system fonts. */
+  :root {
+    --bg: #04050d;
+    --panel: #0a0e24;
+    --cyan: #22e6ff;
+    --magenta: #ff2bd6;
+    --amber: #ffc233;
+    --text: #d9f6ff;
+    --muted: #7d8db3;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+  }
+  body {
+    /* Subtle radial vignette so the cabinet feels lit from the centre. */
+    background:
+      radial-gradient(1200px 700px at 50% 42%, #0b1030 0%, #05070f 55%, #02030a 100%);
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+  }
+  #cabinet {
+    position: relative;
+    width: min(1280px, calc((100vh - 96px) * (16 / 9)), calc(100vw - 24px));
+    aspect-ratio: 16 / 9;
+    border-radius: 18px;
+    padding: 10px;
+    background: linear-gradient(160deg, #141a3d 0%, #0a0e24 45%, #12082a 100%);
+    border: 1px solid #26306b;
+    box-shadow:
+      0 0 0 2px #05070f,
+      0 0 42px rgba(34, 230, 255, 0.16),
+      0 0 90px rgba(255, 43, 214, 0.10),
+      0 24px 60px rgba(0, 0, 0, 0.65);
+  }
+  #cabinet::before {
+    /* Marquee strip above the screen: pure CSS neon, no image. */
+    content: "NEON VAULT ARCADE";
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.55em;
+    text-indent: 0.55em;
+    white-space: nowrap;
+    color: var(--cyan);
+    text-shadow:
+      0 0 8px rgba(34, 230, 255, 0.9),
+      0 0 26px rgba(34, 230, 255, 0.55),
+      0 0 46px rgba(255, 43, 214, 0.4);
+  }
+  #cabinet::after {
+    /* Corner screws, decorative only. */
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 12px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle 3px at 8px 8px, #3a467f 60%, transparent 61%),
+      radial-gradient(circle 3px at calc(100% - 8px) 8px, #3a467f 60%, transparent 61%),
+      radial-gradient(circle 3px at 8px calc(100% - 8px), #3a467f 60%, transparent 61%),
+      radial-gradient(circle 3px at calc(100% - 8px) calc(100% - 8px), #3a467f 60%, transparent 61%);
+  }
+  canvas#game {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #04050d;
+    cursor: crosshair;
+    /* Crisp pixels on HiDPI without blurring the neon lines. */
+    image-rendering: auto;
+    outline: none;
+  }
+  canvas#game:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+  #hud-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    text-transform: uppercase;
+    user-select: none;
+  }
+  #hud-line b { color: var(--text); font-weight: 700; }
+  #about {
+    max-width: 720px;
+    font-size: 13px;
+    line-height: 1.65;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    text-transform: none;
+    user-select: text;
+  }
+  #about summary {
+    cursor: pointer;
+    color: var(--text);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 12px;
+    text-align: center;
+  }
+  #about p { margin: 8px 0; }
+  #about b { color: var(--text); }
+  #hud-line .key {
+    display: inline-block;
+    min-width: 20px;
+    padding: 1px 6px;
+    border: 1px solid #2c3768;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: #10173a;
+    color: var(--text);
+    font-size: 11px;
+    text-align: center;
+  }
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  #fallback {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+  }
+  #fallback h1 {
+    color: var(--cyan);
+    letter-spacing: 0.3em;
+    font-size: 20px;
+  }
+  @media (max-height: 560px) {
+    #cabinet::before { display: none; }
+    #hud-line { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="cabinet">
+      <!--
+        Neon Vault Arcade — 1280x720 fixed logical field.
+        The canvas backing store is exactly FIELD.width x FIELD.height
+        (see src/config.js); CSS scales it to the cabinet. Input converts
+        pointer coordinates back into field space, so aiming stays exact
+        at any window size. tabindex lets the canvas take keyboard focus
+        so arrow keys and space never scroll the page.
+      -->
+      <canvas id="game" width="1280" height="720" tabindex="0"
+              role="img"
+              aria-label="Neon Vault Arcade game screen. Use arrow keys or WASD to fly, Space to shoot, P to pause."></canvas>
+    </div>
+    <div id="hud-line" aria-hidden="true">
+      <span><span class="key">&#8592;&#8593;&#8595;&#8594;</span> / <span class="key">WASD</span> fly</span>
+      <span><span class="key">SPACE</span> shoot</span>
+      <span><span class="key">1</span><span class="key">2</span><span class="key">3</span> mode</span>
+      <span><span class="key">P</span> pause</span>
+      <span><span class="key">H</span> help</span>
+      <span><span class="key">M</span> mute</span>
+    </div>
+    <details id="about">
+      <summary>About Neon Vault Arcade</summary>
+      <p><b>Three modes, one vault.</b> <b>Wave Survival</b> — endless waves, a boss every
+      5 waves. <b>Time-Attack Chase</b> — 90 seconds, outrun the sweeper wall, clocks add
+      +5s, coins score double. <b>Boss Rush</b> — HEXA, BULWARK and NOVA back to back.</p>
+      <p>Chain kills within 4 seconds to build your combo multiplier (up to x8). Coins bank
+      into the vault between runs and buy permanent upgrades in the shop (press
+      <span class="key">S</span> on the title screen). Every sound is synthesised live;
+      the game plays fully offline with no network requests.</p>
+    </details>
+    <!-- aria-live status line: main.js announces screen changes, wave
+         clears, boss warnings and game over here for screen readers. -->
+    <p id="status" aria-live="polite"></p>
+  </div>
+  <div id="fallback">
+    <h1>NEON VAULT ARCADE</h1>
+    <p>Your browser could not start the game. Neon Vault Arcade needs
+    JavaScript and the HTML canvas element. Please try a recent desktop
+    browser such as Chrome, Edge or Firefox, with JavaScript enabled.</p>
+  </div>
+  <noscript>
+    <p style="text-align:center;color:#d9f6ff">Neon Vault Arcade needs JavaScript to play.</p>
+  </noscript>
+  <script type="module" src="./src/main.js"></script>
+  <script>
+    // If the module fails to boot (very old browser, file:// quirks),
+    // show the fallback text instead of a black cabinet. main.js removes
+    // nothing; this only fires when the module never runs at all.
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (!window.__neonVaultBooted && !window.__shotReady) {
+          var f = document.getElementById('fallback');
+          if (f) f.style.display = 'block';
+        }
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
